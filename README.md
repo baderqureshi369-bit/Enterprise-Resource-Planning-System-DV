@@ -1,13 +1,13 @@
 # Apex Desktop ERP 🚀
-### Offline-First Clean Architecture Desktop ERP for Engineering & Contracting
+### Production Release (v1.1.1) — Offline-First Clean Architecture Desktop ERP for Engineering Contracting
 
-Apex Desktop ERP is a robust, offline-first Desktop ERP system designed specifically for contracting and engineering firms (CCTV, Solar, Lifts, Electrical, etc.). Built on a modern clean architecture using Electron, React, Vite, and Drizzle ORM, it utilizes local SQLite for lightning-fast offline operations and automatically synchronizes data with Supabase (PostgreSQL) when an internet connection is available.
+Apex Desktop ERP is a production-grade, offline-first enterprise resource planning system tailored for contracting and engineering firms (CCTV, Solar, Lifts, Electrical, etc.). Utilizing a modern clean architecture, it runs standard operations against a local SQLite database for speed and reliability, and automatically synchronizes with a cloud Supabase cluster once internet is available.
 
 ---
 
 ## 🏗️ Architecture Overview
 
-The application is structured into a backend desktop process (Electron) and a modern frontend UI (React). Data sync uses a custom bidirectional conflict-resolution engine.
+The application features a secure sandboxed React renderer communicating with a host-level Electron main process.
 
 ```mermaid
 graph TD
@@ -18,86 +18,116 @@ graph TD
 ```
 
 ### Key Technical Pillars:
-* **Offline-First:** All read and write operations are executed instantly against a local, high-performance SQLite database (`better-sqlite3`).
-* **Bidirectional Sync:** A custom sync service resolves conflicts using the **Last Updated Wins (LUW)** mechanism and updates both databases transactionally.
-* **Dual Theme Engine:** Features an elegant B2B SaaS interface with persistent Dark Mode and Light Mode support.
-* **Clean Architecture:** Solid separation of database definitions, UI components, states (Zustand), and system communication protocols (IPC).
+* **Offline-First Resilience**: Transactions are logged locally instantly via `better-sqlite3`. No network delays block user workflows.
+* **Transactional Bidirectional Sync**: Multi-row synchronizations are protected by atomic SQLite transaction blocks (`BEGIN TRANSACTION`/`COMMIT` / `ROLLBACK`).
+* **Auto-Schema Audit**: Automatic startup checking verifies local database file integrity against code definitions to avoid run-time crashes.
+* **B2B SaaS Theme Engine**: Persistent vanilla CSS customization engine supporting Light and Dark modes.
 
 ---
 
-## ✨ Features
+## 📂 Features Matrix
 
-### 1. Project Management
-* Track and manage contracting projects (types: `Solar`, `CCTV`, `Lift`, `Electrical`).
-* Set custom target budgets and contract values.
-* Assign lead technicians/employees to projects.
-* Store client details (name, phone, email, address).
+Apex Desktop ERP includes the following modules:
 
-### 2. Milestone Installments & Payments Log
-* Configure installment-based projects with milestone schedules.
-* Record payments against installments or track full/lump-sum contracts.
-* Auto-sync payment entries directly with outstanding sales invoices.
+### 1. Unified Dashboard
+- Visual summary charts (profit/loss, revenues, active counts) computed live from local ledgers.
+- System connection indicator showing active online/offline status with manual sync overrides.
 
-### 3. Inventory & Purchase Catalog
-* Catalog products and materials with SKU codes, units, and stock quantities.
-* Set custom low-stock thresholds to prevent supply chain bottlenecks.
-* Log wholesale purchase invoices and automatically update inventory stock.
+### 2. Company Settings & Owner Credentials
+- Configure company profile (Name, Address, phone, Email, Tax NTN) and receipt footer notes.
+- Toggle tax calculations (GST percentage, default purchase/sales tax rates).
+- Secure owner credentials dashboard supporting master credential changes with admin secret verification.
 
-### 4. Expense & Budget Controls
-* Log project expenses categorized by `Labor Wages`, `Fuel`, `Hotel`, `Transport`, or `Misc`.
-* Automatically check and warn the operator if a new expense exceeds the allocated project budget.
-* Map operational expenses to specific employees.
+### 3. Employee Directory
+- Log technicians, project managers, and field labor staff.
+- Set pay structure definitions (Fixed Salary vs. Piece-Rate) and track rates.
 
-### 5. Sales Invoices
-* Generate project-based or single-unit product checkout invoices.
-* Live balance tracking with status indicators (`Paid` vs `Pending`).
-* View and print clean invoices.
+### 4. Vendor Master Directory
+- Store vendor details (Company Name, Contact Person, Phone, Email, City, Tax NTN, notes).
+- Monitor active/inactive supplier relationships.
 
-### 6. Bidirectional Cloud Sync
-* Real-time network health check.
-* Automatic and manual synchronization options.
-* Uploads local updates and downloads remote changes transactionally.
+### 5. Registered Products & Warehouse Inventory
+- Maintain material items catalog with SKU codes, description units, and alert thresholds.
+- Live automatic inventory calculation derived from purchases and sales.
+- Low-stock warning flags to indicate replenishment requirements.
+
+### 6. Excel Product Import & Export
+- Download pre-formatted Excel template files directly from the UI.
+- Batch import hundreds of catalog products instantly using Excel sheet parsers.
+
+### 7. Purchase Ledger
+- Record incoming supplier invoices linked to vendor cards.
+- Support for project allocation of bought items to track inventory absorption.
+- Auto-increment inventory stock counts upon purchase ledger additions.
+
+### 8. Project Room & Profitability
+- Manage multi-month contracting projects with target budgets, start/end timelines, and assigned technicians.
+- Configure milestones with custom installment amounts.
+- Live profitability analyzer: calculates net margins dynamically (`Cash Collected` vs. `Materials Cost` + `Labor Cost` + `Travel Expenses`).
+- Warns users if costs exceed the target project budget.
+
+### 9. Sales & Customer Invoices (Multi-Product Invoicing)
+- Create retail checkouts (Single-Unit) or associate billings to contracting milestones.
+- Dynamic multi-product invoice builder supporting variable quantities, unit discounts, and automatic tax rates.
+- Generate and print receipts or PDF-ready sales bills.
+
+### 10. Expenses Logger
+- Log travel, fuel, hotel, wages, and misc expenses mapped to employees and projects.
+
+### 11. Contract Reports & Search
+- Global text search across invoices, suppliers, projects, and products.
+- Print-optimized reports for balance statements, income margins, and material ledgers.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
-* **Frontend:** [React](https://react.dev/) (v18), [Vite](https://vitejs.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/)
-* **State Management:** [Zustand](https://github.com/pmndrs/zustand)
-* **Desktop Platform:** [Electron](https://www.electronjs.org/) (v31)
-* **Local Database & ORM:** [Better-SQLite3](https://github.com/WiseLibs/better-sqlite3), [Drizzle ORM](https://orm.drizzle.team/)
-* **Cloud Database & Auth:** [Supabase](https://supabase.com/) (PostgreSQL Cloud Instance)
-* **Bundler & Builder:** [Electron Builder](https://www.electron.build/) (packaged as `.exe` installer)
+| Component | Technology | Version / Details |
+| :--- | :--- | :--- |
+| **Frontend Framework** | React | `^18.3.1` |
+| **Build Tooling / Bundler** | Vite | `^4.3.1` (Hot Module Reloading) |
+| **Desktop Wrapper** | Electron | `^31.1.0` |
+| **State Manager** | Zustand | `^5.0.14` |
+| **Local Database Engine** | Better-SQLite3 | `^11.10.0` (with WAL enabled) |
+| **Local ORM** | Drizzle ORM | `^0.32.0` |
+| **Cloud Synchronizer** | Supabase JS Client | `^2.110.1` (Postgres backend) |
+| **Spreadsheet Processor** | SheetJS (XLSX) | `^0.18.5` |
+| **Styling Library** | Tailwind CSS / PostCSS | `^3.4.4` (Vanilla CSS themes) |
+| **Package Manager** | npm | `^10.x` |
 
 ---
 
-## 📂 Project Structure
+## 📂 Folder Structure
 
 ```text
-├── .env                       # Local environment configurations
-├── package.json               # Scripts, builds, and dependencies config
-├── vite.config.ts             # Vite configuration
-├── tailwind.config.js         # Tailwind stylesheet customization
-├── drizzle.config.ts          # Drizzle ORM generation settings
+├── .env                       # Local environment API keys & database configurations
+├── package.json               # Package configurations, scripts, and build targets
+├── tailwind.config.js         # Styling framework overrides
+├── tsconfig.json              # TypeScript compilation specifications
+├── drizzle.config.ts          # Drizzle CLI generation definitions
 │
-├── electron/                  # Electron main & preload scripts
-│   ├── main.ts                # Main process database operations & IPC handlers
-│   └── preload.ts             # IPC context bridge definitions
+├── electron/                  # Electron Application Source Code
+│   ├── main.ts                # Main process bootstrapper, SQLite connection, and IPC handles
+│   └── preload.ts             # IPC context bridge sandboxing definitions
 │
-├── src/                       # Frontend application code
-│   ├── main.tsx               # Renderer entry point
-│   ├── App.tsx                # Main view layout, modals, and tab routing
-│   ├── index.css              # Styling system & variables
+├── src/                       # React Renderer Application
+│   ├── main.tsx               # Frontend entry loader
+│   ├── App.tsx                # Layout, tab views, modals, and user workflow forms
+│   ├── index.css              # Theme stylesheets and variable utility tokens
 │   │
-│   ├── components/            # Reusable React components (ThemeToggle, etc.)
-│   ├── database/              # Schema mappings (schema.ts)
-│   ├── store/                 # Global UI & DB Action State (useStore.ts)
+│   ├── components/            # Reusable UI modules (Dashboard charts, Theme toggles)
+│   ├── database/              # Drizzle SQLite mappings (schema.ts)
+│   ├── store/                 # Zustand state database triggers (useStore.ts)
 │   └── services/              # API interfaces
-│       ├── dataService.ts     # Main database IPC connector
+│       ├── dataService.ts     # Frontend database IPC channel connector
 │       ├── supabaseClient.ts  # Supabase client instantiation
-│       └── syncService.ts     # Bidirectional SQLite <-> Cloud Sync engine
+│       └── syncService.ts     # Bidirectional conflict resolver (SQLite <-> Cloud)
 │
-└── supabase_schema.sql        # Remote Postgres database creation script
+├── supabase/                  # Supabase migrations configurations
+│   ├── migrations/            # SQL migration scripts (PostgreSQL definitions)
+│   └── config.toml            # Supabase emulator setups
+│
+└── supabase_schema.sql        # Remote Postgres database structure setup
 ```
 
 ---
@@ -105,77 +135,118 @@ graph TD
 ## 🚀 Installation & Setup
 
 ### 1. Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (v18+ recommended) and `npm` installed.
+- **Node.js**: `v18.0.0` or higher
+- **npm**: `v9.0.0` or higher
+- **Git**
 
-### 2. Install Project Dependencies
-Clone the repository and install packages:
+### 2. Clone and Install
 ```bash
+# Clone the repository
+git clone https://github.com/baderqureshi369-bit/Enterprise-Resource-Planning-System.git
+cd Enterprise-Resource-Planning-System
+
+# Install packages
 npm install
 ```
 
-### 3. Environment Configurations
-Create a `.env` file in the root directory and copy the contents from your environment template. Fill in your credentials:
-
+### 3. Environment Setup
+Create a `.env` file in the root directory:
 ```ini
-# 1. Supabase Cloud Connection & API Keys (Frontend Client)
-VITE_SUPABASE_URL=https://your-supabase-project.supabase.co
+# Supabase Credentials (Frontend Client Connection)
+VITE_SUPABASE_URL=https://your-supabase-id.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 
-# 2. Database dialect setting for drizzle.config.ts dual-target mapping
-# Set to 'sqlite' or 'postgresql' to trigger dialect-specific Drizzle commands
+# Database Dialect for Drizzle Migrations
 DB_DIALECT=sqlite
 
-# 3. Direct Connection String (For Drizzle PostgreSQL migrations)
-DATABASE_URL=postgresql://postgres.your-project:your-password@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres
+# Drizzle Direct Connection URL (Postgres mapping for migrations validation)
+DATABASE_URL=postgresql://postgres.your-id:password@aws-pooler.supabase.com:6543/postgres
 ```
 
 ### 4. Database Setup
+#### Setup Cloud Tables (Supabase)
+1. Go to your **Supabase Dashboard** -> **SQL Editor**.
+2. Copy the contents of `supabase_schema.sql` and run them.
+3. Open `supabase/migrations/20260716202909_sync_schema.sql` and execute its statements to apply updates.
 
-#### A. Setup Cloud Database (Supabase)
-1. Go to your Supabase Project dashboard.
-2. Open the **SQL Editor**.
-3. Copy the entire contents of [supabase_schema.sql](file:///c:/Users/bader/OneDrive/Desktop/ERP%20System/supabase_schema.sql) and execute it. This will initialize all remote tables and constraints in your cloud PostgreSQL instance.
-
-#### B. Setup Local SQLite Database
-Run the schema generation tool locally to prepare the SQLite structure:
+#### Setup Local SQLite File
 ```bash
-# Generate the Drizzle migrations
+# Generate the Drizzle TypeScript metadata
 npm run db:generate
 
-# Push schema changes to database.db
+# Push schema changes into local SQLite file
 npm run db:push
 ```
 
 ---
 
-## 🏃 Running the Application
+## 🏃 Running and Packaging
 
-### Start Development Server
-Run the local dev command. This will concurrently run Vite, compile TS files, and launch the Electron application window:
+### Run in Development Mode
+Launches Vite development server and the Electron shell concurrently:
 ```bash
 npm run dev:electron
 ```
 
-### Build & Package (Production installer)
-To bundle the frontend resources and create a standalone Windows installation file (`.exe` executable package):
+### Build Production Binaries
+Compile CSS assets, TS files, and transpile electron main process:
+```bash
+npm run build
+```
+
+### Package Windows Installer
+Compiles assets and packages the app as a standalone `.exe` installer (via `electron-builder`):
 ```bash
 npm run package
 ```
-The packaged installers will be generated inside the `dist-package/` directory.
+*Note: Standalone installers are saved to the `dist-package/` folder.*
 
 ---
 
-## 📝 Available Scripts
+## ⚙️ Configuration Guides
 
-* `npm run dev:electron` - Run the Electron desktop shell with Vite hot-reloading active.
-* `npm run dev:renderer` - Open the frontend only in your default web browser.
-* `npm run build` - Build the project files for production distribution.
-* `npm run package` - Package the application into a Windows `.exe` installer.
-* `npm run db:generate` - Generate Drizzle migration files based on `schema.ts`.
-* `npm run db:push` - Push schema updates directly to the active database.
+### Database Locations
+- **Windows**: `%APPDATA%/desktop-erp/database.db`
+- **Development**: Stored inside the local operating system AppData folders under the product ID `com.erpsystem.app`.
+
+### Conflict Resolution Strategy
+Apex ERP utilizes a **Last Updated Wins (LUW)** synchronization strategy.
+1. The system audits record update timestamps (`updated_at`).
+2. If local files are updated while offline (`is_synced = 0`), they overwrite cloud records with older stamps.
+3. If remote cloud records are newer (due to changes from other clients), the system updates the local SQLite store transactionally.
 
 ---
 
-## 🔒 Security & Data Safety
-* **IPC Isolation:** Web pages are loaded with `contextIsolation: true` and `nodeIntegration: false`. The frontend is sandboxed and communicates only via the context bridge defined in `preload.ts`.
-* **Sync Resiliency:** The sync cycle uses standard database transactions (`BEGIN TRANSACTION` and `COMMIT` / `ROLLBACK`). If any record update fails, the entire batch transaction is reverted to keep local data integrity.
+## 📸 Interface Layouts
+
+The system features interactive layouts:
+- **Dark Mode**: Dark grey base background (`#030712`) with high-contrast emerald borders and clean cards.
+- **Light Mode**: Clean white backgrounds with slate text.
+- **Invoice Layout**: High-contrast, clean lines designed for receipt printers.
+
+---
+
+## 🔧 Troubleshooting
+
+### SQLite Database locked
+- **Issue**: `database is locked` error shown in logs.
+- **Solution**: The database is configured with WAL journal mode. Avoid manual external modifications while the Electron app is active.
+
+### Synchronization Fails
+- **Issue**: `Offline: Internet connection is currently unavailable.` message.
+- **Solution**: Verify Supabase environment values inside `.env`. Check that ports 443 and 80 are not blocked by local firewalls.
+
+---
+
+## 🗺️ Future Improvements
+- **Multi-user Roles**: Add granular access levels (Editor, View-Only, Admin) controlled by Supabase auth policy.
+- **Direct PDF Emailing**: Email invoices directly to clients upon checkout.
+- **Offline Backup Recovery**: Auto-dump `.db` exports to a configurable directory weekly.
+
+---
+
+## 📄 License
+This application is distributed under the proprietary license of the Contracting Firm. All rights reserved.
+
+## 👤 Author
+Developed and maintained by **Bader Qureshi** (baderqureshi369-bit).
