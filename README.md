@@ -1,7 +1,7 @@
-# Apex Desktop ERP 🚀
+# Desktop ERP 🚀
 ### Production Release (v1.1.1) — Offline-First Clean Architecture Desktop ERP for Engineering Contracting
 
-Apex Desktop ERP is a production-grade, offline-first enterprise resource planning system tailored for contracting and engineering firms (CCTV, Solar, Lifts, Electrical, etc.). Utilizing a modern clean architecture, it runs standard operations against a local SQLite database for speed and reliability, and automatically synchronizes with a cloud Supabase cluster once internet is available.
+Desktop ERP is a production-grade, offline-first enterprise resource planning system tailored for contracting and engineering firms (CCTV, Solar, Lifts, Electrical, etc.). Utilizing a modern clean architecture, it runs standard operations against a local SQLite database for speed and reliability, and automatically synchronizes with a cloud Supabase cluster once internet is available.
 
 ---
 
@@ -27,7 +27,7 @@ graph TD
 
 ## 📂 Features Matrix
 
-Apex Desktop ERP includes the following modules:
+ Desktop ERP includes the following modules:
 
 ### 1. Unified Dashboard
 - Visual summary charts (profit/loss, revenues, active counts) computed live from local ledgers.
@@ -210,7 +210,7 @@ npm run package
 - **Development**: Stored inside the local operating system AppData folders under the product ID `com.erpsystem.app`.
 
 ### Conflict Resolution Strategy
-Apex ERP utilizes a **Last Updated Wins (LUW)** synchronization strategy.
+ ERP utilizes a **Last Updated Wins (LUW)** synchronization strategy.
 1. The system audits record update timestamps (`updated_at`).
 2. If local files are updated while offline (`is_synced = 0`), they overwrite cloud records with older stamps.
 3. If remote cloud records are newer (due to changes from other clients), the system updates the local SQLite store transactionally.
